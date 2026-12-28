@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Math quiz — By Tito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<style>
+/* Tito math quiz - same look as the By Tito question bank: dark warm cards, teal accents */
+:root{--card:#241722;--line:#412c38;--opt:#2b1c27;--ink:#f4ece2;--mut:#c2aeb4;
+ --ok:#4ade80;--okb:#12301f;--no:#ff8a7a;--nob:#3a1a18;
+ --c:#2fd1c0;--c2:#b79bff;--c2b:#2c2144}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.75 'Cairo','Segoe UI',Tahoma,sans-serif;padding-bottom:80px;-webkit-text-size-adjust:100%;
+ background-color:#1a0f15;background-image:linear-gradient(180deg,#2a141b 0,#1f1119 420px,#1a0f15 100%);background-repeat:no-repeat;background-attachment:fixed}
+#app{max-width:820px;margin:auto;padding:26px 16px 10px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1{font-size:27px;line-height:1.35;margin:6px 0 4px;color:#fdf7ee}
+h1 span{color:var(--c)}
+.lead{color:var(--mut);font-size:15px;margin:0 0 16px}
+.mini{color:var(--mut);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.card.hide{display:none}
+button{font:inherit;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.04);border:1.5px solid var(--line);color:#efe3d6;border-radius:999px;padding:8px 14px;min-height:44px;font-size:14.5px;font-weight:700}
+.chip.on{background:var(--c);border-color:var(--c);color:#08201d}
+.chip small{font-weight:400;opacity:.8;font-size:12px;margin-inline-start:4px}
+.lnk{background:none;border:0;color:var(--c2);font-weight:700;padding:4px 6px;text-decoration:underline;min-height:auto}
+.topbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;align-items:center}
+.bar{height:7px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--c2));transition:width .25s}
+.tag{color:var(--mut);font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag b{color:var(--c2);font-weight:800}
+.src{display:inline-block;background:var(--c2b);color:#d9cbff;border:1px solid #4b3a6b;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.qtext{font-size:18px;font-weight:700;margin:6px 0 4px;color:#fbf4ea}
+.bi-ar{display:block;direction:rtl;text-align:right;font-size:13.5px;line-height:1.6;font-weight:400;color:var(--mut);margin-top:3px}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;min-height:52px;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--opt);color:#f4ece2;padding:10px 14px;font-size:16px}
+.opt:hover{border-color:var(--c2)}
+.opt .ltr{font-weight:900;color:var(--c2);flex:0 0 22px}
+.opt .v{flex:1;overflow-x:auto}
+.opt .v .k{display:inline-block;direction:ltr;unicode-bidi:isolate}
+.opt.ok{border-color:var(--ok);background:var(--okb);color:#dff7e6}
+.opt.no{border-color:var(--no);background:var(--nob);color:#ffe0da}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default;opacity:1}
+.ans{background:var(--okb);border:1px solid var(--ok);border-radius:12px;padding:10px 14px;margin-top:14px;color:#dff7e6}
+.ans b{font-size:15px;color:var(--ok);display:block;margin-bottom:4px}
+.wrong{background:rgba(255,255,255,.03);border:1px solid var(--line);border-right:5px solid var(--no);border-radius:12px;padding:12px 14px;margin-top:14px;color:#e9dcd2}
+.wrong .wq{font-weight:800;margin-bottom:4px;color:var(--no)}
+.why{margin-top:12px;font-size:14.5px;color:var(--mut)}
+.why b{color:#e8dccd}
+.why ul{margin:6px 0 0;padding-inline-start:20px}
+.why li{margin:0 0 8px}
+.nt{margin-top:12px;font-size:14.5px;color:#cfe6e2;border-top:1px dashed var(--line);padding-top:10px}
+.tito-sign{position:fixed;right:14px;bottom:12px;z-index:9999;background:#fdf7ee;color:#2a1119;border:2px solid var(--c);border-radius:999px;padding:3px 16px;font:900 14px/1.4 'Cairo',sans-serif}
+.katex{font-size:1.02em}
+@media print{body{background:#fff;color:#111}.tito-sign{display:none}.card{break-inside:avoid;box-shadow:none}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Math quiz<span class="bi-ar" style="display:block;direction:rtl;text-align:left;font-size:.62em">كويز الرياضة</span></h1>
+  <p class="lead">Pick an answer, and it tells you why it is right or wrong.<span class="bi-ar" style="direction:rtl;text-align:left">اختار إجابة، وهي بتقولك ليه صح أو ليه غلط.</span></p>
+  <div class="chips" id="chips"></div>
+  <div class="topbar"><span class="mini" id="sc">No answers yet</span><button class="lnk" id="rst">Reset answers</button></div>
+  <div class="bar"><i id="prg"></i></div>
+  <main id="list"></main>
+</div>
+<div class="tito-sign">By Tito</div>
+<script src="tito-katex.js"></script>
+<script>window.QUIZ = [{"id": "r8", "name": "Report 8", "items": [{"src": "Report 8 · Ex 1", "t": "Parametric", "q": "y=t^{3}+7t-9,\\quad x=t^{2}-4t+2", "qa": "المطلوب dy على dx للدالة البارامترية", "o": ["\\dfrac{3t^{2}+7}{2t+4}", "\\dfrac{2t-4}{3t^{2}+7}", "\\dfrac{3t+7}{2t-4}", "\\dfrac{3t^{2}+7}{2t-4}"], "a": 3, "w": [["Sign slip: the derivative of -4t is -4, so dx/dt = 2t-4, not 2t+4.", "غلط: مشتقة minus 4t هي minus 4، فالمقام 2t minus 4"], ["Upside down: y' = (dy/dt)/(dx/dt), not the reciprocal.", "غلط: القسمة مقلوبة"], ["The power was not lowered: t³ gives 3t², not 3t.", "غلط: مشتقة t تكعيب هي 3t تربيع مش 3t"], ["Right: dy/dt = 3t²+7 and dx/dt = 2t-4, and y' is dy/dt over dx/dt.", "صح: قسمة مشتقة y على مشتقة x"]], "nt": "Differentiate y and x with respect to t, then divide.", "nta": "نشتق الاتنين بالنسبة لـ t، وبعدين نقسم"}, {"src": "Report 8 · Ex 2", "t": "Parametric", "q": "y=\\sin(2u-8),\\quad x=\\tan(5u^{2}-7)", "qa": "المطلوب المشتقة، وخلي بالك من مشتقة الداخل", "o": ["\\dfrac{2\\cos(2u-8)}{10u\\sec^{2}(5u^{2}-7)}", "\\dfrac{2\\cos(2u-8)}{\\sec^{2}(5u^{2}-7)}", "\\dfrac{\\cos(2u-8)}{10u\\sec^{2}(5u^{2}-7)}", "\\dfrac{10u\\sec^{2}(5u^{2}-7)}{2\\cos(2u-8)}"], "a": 0, "w": [["Right: dy/du = 2cos(2u-8) and dx/du = 10u sec²(5u²-7).", "صح: المشتقتين، وبعدين نقسم"], ["The chain factor of tan is missing: the inside 5u²-7 gives 10u.", "غلط: ناقص 10u، مشتقة الداخل"], ["The 2 from inside the sine is missing: sin(2u-8) gives 2cos(2u-8).", "غلط: ناقص الـ 2 بتاعة الداخل"], ["Upside down: dy/du goes on top.", "غلط: القسمة مقلوبة"]], "nt": "Both derivatives need the chain rule on their own inside.", "nta": "الاتنين محتاجين قاعدة السلسلة على الداخل"}, {"src": "Report 8 · Ex 3", "t": "Parametric", "q": "y=3i^{3}+4i-2,\\quad x=i^{2}+8i+3", "qa": "المتغير هنا i مش t", "o": ["\\dfrac{2i+8}{9i^{2}+4}", "\\dfrac{9i^{2}+4}{2i+8}", "\\dfrac{9i^{2}+4}{2i+3}", "\\dfrac{3i^{2}+4}{2i+8}"], "a": 1, "w": [["Upside down: dy/di on top.", "غلط: القسمة مقلوبة"], ["Right: dy/di = 9i²+4 and dx/di = 2i+8.", "صح: نفس القاعدة بس بالنسبة لـ i"], ["The constant 3 in x differentiates to 0, so dx/di = 2i+8, not 2i+3.", "غلط: الثابت 3 مشتقته صفر"], ["3i³ gives 9i², not 3i²: multiply by the old power.", "غلط: 3i تكعيب تدّي 9i تربيع"]], "nt": "Same rule, different letter.", "nta": "نفس القاعدة، الحرف بس مختلف"}, {"src": "Report 8 · Ex 4", "t": "Parametric", "q": "y=e^{t}+2,\\quad x=t^{5}+7", "qa": "مشتقة e مرفوعة لـ t هي نفسها", "o": ["\\dfrac{e^{t}+2}{5t^{4}}", "\\dfrac{1}{5t^{4}}", "\\dfrac{e^{t}}{5t^{4}}", "\\dfrac{e^{t}}{t^{5}}"], "a": 2, "w": [["The +2 is a constant, its derivative is 0, so dy/dt = e^t alone.", "غلط: مشتقة 2 صفر"], ["e^t differentiates to e^t, not to 1.", "غلط: مشتقة e أس t هي نفسها"], ["Right: dy/dt = e^t and dx/dt = 5t⁴.", "صح: مشتقة e هي نفسها، ومشتقة t أس 5 هي 5t أس 4"], ["t⁵ gives 5t⁴, not t⁵: the power must come down.", "غلط: لازم الأس ينزل، 5t أس 4"]], "nt": "Constants disappear when you differentiate.", "nta": "الثابت مشتقته صفر"}, {"src": "Report 8 · Ex 5", "t": "Parametric", "q": "y=\\ln(w+7),\\quad x=w^{3}+7w", "qa": "مشتقة natural log: مشتقة الداخل على الداخل", "o": ["\\dfrac{3w^{2}+7}{w+7}", "\\dfrac{1}{(w+7)(3w^{2})}", "\\dfrac{1}{w(3w^{2}+7)}", "\\dfrac{1}{(w+7)(3w^{2}+7)}"], "a": 3, "w": [["Upside down: dy/dw = 1/(w+7) is the numerator.", "غلط: القسمة مقلوبة"], ["7w differentiates to 7, so dx/dw = 3w²+7, not 3w².", "غلط: مشتقة 7w هي 7"], ["The inside of the log is w+7, not w.", "غلط: داخل اللوغاريتم w plus 7"], ["Right: dy/dw = 1/(w+7), dx/dw = 3w²+7, and the fraction in the denominator turns into a product.", "صح: الكسر في المقام بيتحول ضرب"]], "nt": "dy/dw over dx/dw, then flip the fraction.", "nta": "نقسم، والكسر في المقام يقلب ضرب"}, {"src": "Report 8 · Ex 6", "t": "Parametric", "q": "x=4t,\\quad y=4\\cos(3t+2)", "qa": "خلي بالك من إشارة مشتقة cosine", "o": ["-3\\sin(3t+2)", "-12\\sin(3t+2)", "12\\sin(3t+2)", "-3\\cos(3t+2)"], "a": 0, "w": [["Right: dy/dt = -12sin(3t+2), dx/dt = 4, and -12/4 = -3.", "صح: minus 12 على 4 تساوي minus 3"], ["You forgot to divide by dx/dt = 4.", "غلط: ناسي القسمة على 4"], ["Sign: the derivative of cos is minus sin.", "غلط: مشتقة cosine بالسالب"], ["The derivative of cos is -sin, not -cos.", "غلط: مشتقة cosine هي minus sine"]], "nt": "Divide by dx/dt and simplify.", "nta": "نقسم على مشتقة x ونختصر"}, {"src": "Report 8 · Ex 7", "t": "Parametric", "q": "x=3g^{2},\\quad y=2\\sin(5g+4)", "qa": "المتغير g", "o": ["\\dfrac{5\\sin(5g+4)}{3g}", "\\dfrac{5\\cos(5g+4)}{3g}", "\\dfrac{10\\cos(5g+4)}{3g}", "\\dfrac{\\cos(5g+4)}{3g}"], "a": 1, "w": [["The derivative of sin is cos, not sin.", "غلط: مشتقة sine هي cosine"], ["Right: dy/dg = 10cos(5g+4), dx/dg = 6g, and 10/6 = 5/3.", "صح: 10 على 6 تساوي 5 على 3"], ["You forgot to divide by 2: 10/6 is 5/3, not 10/3.", "غلط: ناسي الاختصار، 10 على 6"], ["The chain factor 5 from inside the sine is missing.", "غلط: ناقص الـ 5 بتاعة الداخل"]], "nt": "Cancel 10/6 down to 5/3.", "nta": "نختصر 10 على 6 لـ 5 على 3"}, {"src": "Report 8 · Ex 8", "t": "Parametric", "q": "x=5\\cos\\theta-\\sin 2\\theta,\\quad y=3\\sin 6\\theta-\\cos 4\\theta", "qa": "الزوايا جوا فيها معاملات، فخد بالك", "o": ["\\dfrac{18\\cos 6\\theta-4\\sin 4\\theta}{-5\\sin\\theta-2\\cos 2\\theta}", "\\dfrac{6\\cos 6\\theta+4\\sin 4\\theta}{-5\\sin\\theta-2\\cos 2\\theta}", "\\dfrac{18\\cos 6\\theta+4\\sin 4\\theta}{-5\\sin\\theta-2\\cos 2\\theta}", "\\dfrac{18\\cos 6\\theta+4\\sin 4\\theta}{5\\sin\\theta+2\\cos 2\\theta}"], "a": 2, "w": [["The derivative of -cos4θ is +4sin4θ, not -4sin4θ.", "غلط: مشتقة minus cosine أربعة sine موجبة"], ["sin6θ gives 6cos6θ, and the 3 in front makes it 18cos6θ.", "غلط: 3 في 6 تساوي 18"], ["Right: dx/dθ = -5sinθ-2cos2θ and dy/dθ = 18cos6θ+4sin4θ.", "صح: الاتنين مشتقين صح، والقسمة زي ما هي"], ["This is the sheet's own last line, and it drops the minus sign of dx/dθ. The correct answer keeps it.", "غلط: ده سطر النموذج اللي شال السالب، والصحيح إنه موجود"]], "nt": "Watch the inside factors: 2θ, 6θ and 4θ all bring a number down.", "nta": "المعاملات جوا الزوايا لازم تنزل"}, {"src": "Report 8 · Q1", "t": "Partial derivatives", "q": "z=e^{y}\\tan x\\quad\\text{find }\\dfrac{\\partial z}{\\partial x}", "qa": "المطلوب المشتقة الجزئية بالنسبة لـ x", "o": ["e^{y}\\tan x", "\\sec^{2}x", "e^{y}\\sec^{2}x\\tan x", "e^{y}\\sec^{2}x"], "a": 3, "w": [["tan x must be differentiated, not left as it is.", "غلط: لازم نشتق tan"], ["The factor e^y is part of the function, it does not disappear.", "غلط: e مرفوعة لـ y جزء من الدالة"], ["That is the second derivative with respect to x.", "غلط: دي المشتقة التانية"], ["Right: e^y is a constant here, and tan x differentiates to sec²x.", "صح: e مرفوعة لـ y ثابتة، ومشتقة tan هي secant تربيع"]], "nt": "With respect to x, treat y as a constant.", "nta": "بالنسبة لـ x، نعتبر y ثابت"}, {"src": "Report 8 · Q2", "t": "Partial derivatives", "q": "z=\\ln(x^{3}y^{5}-2)\\quad\\text{find }\\dfrac{\\partial z}{\\partial x}", "qa": "لوغاريتم، فالقاعدة: مشتقة الداخل على الداخل", "o": ["\\dfrac{3x^{2}y^{5}}{x^{3}y^{5}-2}", "3x^{2}y^{5}", "\\dfrac{1}{x^{3}y^{5}-2}", "\\dfrac{5x^{3}y^{4}}{x^{3}y^{5}-2}"], "a": 0, "w": [["Right: the inside differentiates to 3x²y⁵, and it is divided by the inside.", "صح: مشتقة الداخل على الداخل"], ["You forgot to divide by the inside of the log.", "غلط: ناسي القسمة على الداخل"], ["No chain rule: the derivative of ln u is u'/u, not 1/u.", "غلط: مشتقة اللوغاريتم مشتقة الداخل على الداخل"], ["That is the derivative with respect to y, not x.", "غلط: دي المشتقة بالنسبة لـ y"]], "nt": "Inside is x³y⁵-2; with respect to x only the x³ part moves.", "nta": "بالنسبة لـ x، الجزء اللي فيه x بس هو اللي بيتحرك"}, {"src": "Report 8 · Q3", "t": "Partial derivatives", "q": "z=x^{7}+5x^{2}y^{7}+3y^{3}+4\\quad\\text{find }\\dfrac{\\partial z}{\\partial y}", "qa": "بالنسبة لـ y، حدود x ثابتة", "o": ["35x^{2}y^{7}+9y^{2}", "35x^{2}y^{6}+9y^{2}", "35x^{2}y^{6}+3", "7x^{6}+10xy^{7}"], "a": 1, "w": [["y⁷ gives 7y⁶: the power must come down.", "غلط: الأس لازم ينزل"], ["Right: 5x²y⁷ gives 35x²y⁶ and 3y³ gives 9y².", "صح: قاعدة القوة على حدود y"], ["3y³ gives 9y², not 3.", "غلط: مشتقة 3y تكعيب هي 9y تربيع"], ["That is the derivative with respect to x.", "غلط: دي المشتقة بالنسبة لـ x"]], "nt": "The 4 is a constant and disappears.", "nta": "الـ 4 ثابت ومشتقتها صفر"}, {"src": "Report 8 · Q4", "t": "Partial derivatives", "q": "z=x^{3}y^{2}\\quad\\text{find }\\dfrac{\\partial^{2}z}{\\partial x^{2}}", "qa": "المطلوب المشتقة التانية بالنسبة لـ x", "o": ["6x^{2}y", "2x^{3}", "6xy^{2}", "3x^{2}y^{2}"], "a": 2, "w": [["That is the mixed derivative, one x and one y.", "غلط: دي المشتقة المختلطة"], ["That is the second derivative with respect to y.", "غلط: دي بالنسبة لـ y"], ["Right: ∂z/∂x = 3x²y², and differentiating again gives 6xy².", "صح: نشتق مرتين بالنسبة لـ x"], ["That is the first derivative, not the second.", "غلط: دي المشتقة الأولى"]], "nt": "Differentiate twice with respect to x, y stays a constant.", "nta": "نشتق مرتين بالنسبة لـ x و y ثابتة"}, {"src": "Report 8 · Q5", "t": "Partial derivatives", "q": "z=e^{2x}y^{6}\\quad\\text{find }\\dfrac{\\partial z}{\\partial x}", "qa": "مشتقة e أس 2x فيها 2", "o": ["e^{2x}y^{6}", "4e^{2x}y^{6}", "2e^{2x}y^{5}", "2e^{2x}y^{6}"], "a": 3, "w": [["The chain factor 2 from the exponent is missing.", "غلط: ناقص الـ 2 بتاعة الأس"], ["That is the second derivative.", "غلط: دي المشتقة التانية"], ["With respect to x, y⁶ does not change.", "غلط: y ثابتة هنا"], ["Right: e^{2x} differentiates to 2e^{2x}, and y⁶ is a constant.", "صح: مشتقة e أس 2x هي 2e أس 2x"]], "nt": "Only the x part moves.", "nta": "الجزء اللي فيه x بس هو اللي بيتحرك"}, {"src": "Report 8 · Q6", "t": "Partial derivatives", "q": "z=\\cos\\left(3\\ln x+e^{y^{3}}\\right)\\quad\\text{find }\\dfrac{\\partial z}{\\partial x}", "qa": "مشتقة cosine: minus sine في مشتقة الداخل", "o": ["-\\dfrac{3\\sin A}{x}", "-\\dfrac{3\\cos A}{x}", "\\dfrac{3\\sin A}{x}", "-3\\sin A"], "a": 0, "w": [["Right, with A = 3lnx+e^{y³}: the inside gives 3/x and cos gives -sin.", "صح: الداخل يدّي 3 على x، و cosine تدّي minus sine"], ["The derivative of cos is -sin, not -cos.", "غلط: مشتقة cosine هي minus sine"], ["Sign: cos differentiates to minus sin.", "غلط: الإشارة، مشتقة cosine بالسالب"], ["The 3/x from the inside is missing.", "غلط: ناقص 3 على x"]], "nt": "Name the inside A and differentiate it with respect to x only.", "nta": "نسمي الداخل A ونشتقه بالنسبة لـ x بس"}, {"src": "Report 8 · Q7", "t": "Partial derivatives", "q": "z=\\tan\\left(2\\ln x+e^{y}\\right)\\quad\\text{find }\\dfrac{\\partial z}{\\partial y}", "qa": "بالنسبة لـ y، اللوغاريتم ثابت", "o": ["\\dfrac{2e^{y}\\sec^{2}B}{x}", "e^{y}\\sec^{2}B", "\\sec^{2}B", "e^{y}\\tan^{2}B"], "a": 1, "w": [["That is the derivative with respect to x.", "غلط: دي بالنسبة لـ x"], ["Right, with B = 2lnx+e^y: the inside gives e^y and tan gives sec².", "صح: الداخل يدّي e أس y، و tan تدّي secant تربيع"], ["The inside gives e^y with respect to y, so it cannot be dropped.", "غلط: مشتقة الداخل بالنسبة لـ y هي e أس y"], ["The derivative of tan is sec², not tan².", "غلط: مشتقة tan هي secant تربيع"]], "nt": "With respect to y, 2lnx is a constant.", "nta": "بالنسبة لـ y، اللوغاريتم ثابت"}, {"src": "Report 8 · Q1", "t": "Integration", "q": "\\int\\left(4x-5x^{3}+6x^{3/2}\\right)dx", "qa": "التكامل خطي، فكل حد لوحده", "o": ["2x^{2}-\\dfrac{5}{3}x^{4}+\\dfrac{12}{5}x^{5/2}+C", "2x^{2}-\\dfrac{5}{4}x^{4}+4x^{5/2}+C", "2x^{2}-\\dfrac{5}{4}x^{4}+\\dfrac{12}{5}x^{5/2}+C", "2x^{2}-15x^{2}+9x^{1/2}+C"], "a": 2, "w": [["x³ gives x⁴/4, so the coefficient is 5/4, not 5/3.", "غلط: نقسم على الأس الجديد 4"], ["6 divided by 3/2 is 6×2/3 = 4, not 12/5.", "غلط: القسمة على 3/2 يعني الضرب في 2/3"], ["Right: 4x gives 2x², -5x³ gives -(5/4)x⁴, 6x^{3/2} gives (12/5)x^{5/2}.", "صح: قاعدة القوة على كل حد"], ["That is differentiating, not integrating.", "غلط: ده اشتقاق مش تكامل"]], "nt": "Raise the power by one and divide by the new power.", "nta": "نزود الأس واحد ونقسم على الأس الجديد"}, {"src": "Report 8 · Q2", "t": "Integration", "q": "\\int\\left(x+4x^{-4}+2x^{-7/2}\\right)dx", "qa": "أسس سالبة، فخد بالك من الإشارة", "o": ["\\dfrac{1}{2}x^{2}+\\dfrac{4}{3}x^{-3}-\\dfrac{4}{5}x^{-5/2}+C", "\\dfrac{1}{2}x^{2}-\\dfrac{4}{3}x^{-5}-\\dfrac{4}{5}x^{-9/2}+C", "\\dfrac{1}{2}x^{2}-\\dfrac{4}{3}x^{-3}-\\dfrac{4}{5}x^{-9/2}+C", "\\dfrac{1}{2}x^{2}-\\dfrac{4}{3}x^{-3}-\\dfrac{4}{5}x^{-5/2}+C"], "a": 3, "w": [["Sign: dividing 4x^{-4} by -3 gives -(4/3)x^{-3}.", "غلط: القسمة على minus 3 تدّي سالب"], ["The power went up by one instead of adding one: -4 becomes -3.", "غلط: الأس بيزيد واحد مش اتنين"], ["-7/2 + 1 = -5/2, not -9/2.", "غلط: الأس الجديد minus 5/2"], ["Right: -4+1 = -3 and -7/2+1 = -5/2, with the division keeping the minus sign.", "صح: الأس يزيد واحد، والقسمة على السالب بتحافظ على الإشارة"]], "nt": "The new power is the old one plus one, whatever its sign.", "nta": "الأس الجديد = القديم زائد واحد"}, {"src": "Report 8 · Q3", "t": "Integration", "q": "\\int\\left(2x^{4}+4\\sqrt{x}+6x^{1/3}\\right)dx", "qa": "الجذر بنكتبه أس الأول", "o": ["\\dfrac{2}{4}x^{5}+2x^{3/2}+\\dfrac{6}{4}x^{4/3}+C", "\\dfrac{2}{5}x^{5}+\\dfrac{8}{3}x^{3/2}+\\dfrac{9}{2}x^{4/3}+C", "\\dfrac{2}{5}x^{5}+\\dfrac{8}{3}x^{1/2}+\\dfrac{9}{2}x^{1/3}+C", "\\dfrac{2}{5}x^{5}+\\dfrac{4}{3}x^{3/2}+\\dfrac{6}{4}x^{4/3}+C"], "a": 1, "w": [["You divided by the old power instead of the new one.", "غلط: نقسم على الأس الجديد"], ["Right: (2/5)x⁵, 4√x gives (8/3)x^{3/2} and 6x^{1/3} gives (9/2)x^{4/3}.", "صح: كل حد بقاعدة القوة"], ["The powers were not raised: they must go up by one.", "غلط: الأس لازم يزيد واحد"], ["You forgot to divide: 4x^{1/2} gives (8/3)x^{3/2}, and 6x^{1/3} gives (9/2)x^{4/3}.", "غلط: ناسي القسمة على الأس الجديد"]], "nt": "√x is x^{1/2} before you integrate.", "nta": "الجذر = x أس نصف"}, {"src": "Report 8 · Q4", "t": "Integration", "q": "\\int\\left(x^{2/5}+2\\sqrt{x^{3}}+5x^{1/2}\\right)dx", "qa": "جذر x تكعيب = x أس 3/2", "o": ["\\dfrac{5}{7}x^{7/5}+\\dfrac{4}{5}x^{5/2}+\\dfrac{5}{3}x^{3/2}+C", "\\dfrac{5}{7}x^{7/5}+\\dfrac{4}{5}x^{5/2}+\\dfrac{10}{3}x^{3/2}+C", "\\dfrac{5}{7}x^{7/5}+\\dfrac{1}{2}x^{4}+\\dfrac{10}{3}x^{3/2}+C", "\\dfrac{5}{7}x^{7/5}+2x^{5/2}+5x^{3/2}+C"], "a": 1, "w": [["5 divided by 3/2 is 10/3, not 5/3.", "غلط: 5 على 3/2 تساوي 10 على 3"], ["Right: 2/5+1 = 7/5, 3/2+1 = 5/2 and 1/2+1 = 3/2, each divided by its new power.", "صح: كل أس زاد واحد وقسمنا عليه"], ["√(x³) is x^{3/2}, not x³.", "غلط: جذر x تكعيب هي x أس 3/2"], ["You forgot to divide by the new power.", "غلط: ناسي القسمة"]], "nt": "Turn every root into a fractional power first.", "nta": "كل جذر بنحوّله أس كسري الأول"}, {"src": "Report 8 · Q5", "t": "Integration", "q": "\\int\\left(x^{2}-1\\right)^{3}dx", "qa": "مفيش قاعدة للتكعيب جوا التكامل، فنفك القوس", "o": ["\\dfrac{x^{7}}{7}-\\dfrac{3}{5}x^{5}+x^{3}-x+C", "\\dfrac{x^{6}}{6}-\\dfrac{3x^{4}}{4}+\\dfrac{x^{2}}{2}-x+C", "\\dfrac{\\left(x^{2}-1\\right)^{4}}{4}+C", "\\dfrac{x^{7}}{7}-\\dfrac{3}{5}x^{5}+x^{3}+C"], "a": 0, "w": [["Right: expand to x⁶-3x⁴+3x²-1 and integrate term by term.", "صح: نفك القوس ونكامل حد حد"], ["Those are the powers before integrating: each one must go up by one.", "غلط: الأسس لازم تزيد واحد"], ["That is the power rule applied to the whole bracket; it only works when the inside is linear.", "غلط: قاعدة القوة مش بتنفع على قوس جواه x تربيع"], ["You dropped the -1 term of the expansion.", "غلط: ناسي الحد الأخير"]], "nt": "(a-b)³ = a³-3a²b+3ab²-b³.", "nta": "مفكوك التكعيب"}, {"src": "Report 8 · Q6", "t": "Integration", "q": "\\int\\dfrac{x}{3x^{2}-5}dx", "qa": "تعويض: المقام اسمه u", "o": ["\\dfrac{1}{6}\\ln\\left|3x^{2}-5\\right|+C", "\\ln\\left|3x^{2}-5\\right|+C", "\\dfrac{1}{2}\\ln\\left|3x^{2}-5\\right|+C", "\\dfrac{1}{3}\\ln\\left|3x^{2}-5\\right|+C"], "a": 0, "w": [["Right: x dx = du/6, and ∫du/u = ln|u|.", "صح: نقسم على 6"], ["The 6 from du has to appear somewhere.", "غلط: لازم نقسم على 6"], ["Divide by 6, not by 2.", "غلط: القسمة على 6 مش 2"], ["du is 6x dx, so you divide by 6, not by 3.", "غلط: du تساوي 6x dx"]], "nt": "u = 3x²-5, du = 6x dx.", "nta": "u هي المقام، و du فيها 6"}, {"src": "Report 8 · Q7", "t": "Integration", "q": "\\int\\dfrac{x^{2}+4}{2x^{3}+24x}dx", "qa": "مشتقة المقام = 6 في البسط", "o": ["\\dfrac{1}{2}\\ln\\left|2x^{3}+24x\\right|+C", "\\dfrac{1}{6}\\ln\\left|2x^{3}+24x\\right|+C", "\\ln\\left|2x^{3}+24x\\right|+C", "\\dfrac{1}{6}\\left(2x^{3}+24x\\right)^{2}+C"], "a": 1, "w": [["du = 6(x²+4)dx, so the factor is 1/6, not 1/2.", "غلط: du فيها 6 مش 2"], ["Right: the top is du/6.", "صح: البسط هو du على 6"], ["The 6 from du must be divided out.", "غلط: لازم نقسم على 6"], ["A fraction like this gives a log, not a power.", "غلط: كسر زي ده يدّي لوغاريتم مش أس"]], "nt": "The derivative of the bottom is 6(x²+4).", "nta": "مشتقة المقام هي 6 في البسط"}, {"src": "Report 8 · Q8", "t": "Integration", "q": "\\int x\\sin\\left(5x^{2}+1\\right)dx", "qa": "u = 5x تربيع + 1، و du = 10x dx", "o": ["-\\dfrac{1}{10}\\sin\\left(5x^{2}+1\\right)+C", "\\dfrac{1}{10}\\cos\\left(5x^{2}+1\\right)+C", "-\\dfrac{1}{5}\\cos\\left(5x^{2}+1\\right)+C", "-\\dfrac{1}{10}\\cos\\left(5x^{2}+1\\right)+C"], "a": 3, "w": [["The integral of sin is -cos, not -sin.", "غلط: تكامل sine هو minus cosine"], ["Sign: the integral of sin is minus cos.", "غلط: الإشارة، تكامل sine هو minus cosine"], ["du is 10x dx, so divide by 10, not 5.", "غلط: نقسم على 10 مش 5"], ["Right: (1/10)∫sin u du = -(1/10)cos u.", "صح: واحد على 10 في minus cosine"]], "nt": "Substitute, then integrate sin.", "nta": "نعوض ونكامل sine"}, {"src": "Report 8 · Q9", "t": "Integration", "q": "\\int\\dfrac{x^{2}+\\frac{2}{3}}{\\sqrt{2x^{3}+4x-7}}dx", "qa": "du = 6 في البسط", "o": ["2\\sqrt{2x^{3}+4x-7}+C", "\\dfrac{1}{3}\\left(2x^{3}+4x-7\\right)^{3/2}+C", "\\dfrac{1}{6}\\sqrt{2x^{3}+4x-7}+C", "\\dfrac{1}{3}\\sqrt{2x^{3}+4x-7}+C"], "a": 3, "w": [["The 6 from du must be divided out.", "غلط: لازم نقسم على 6"], ["u^{-1/2} gives √u, not u^{3/2}.", "غلط: الأس السالب نص يدّي جذر"], ["You forgot the 2 from u^{-1/2}: its integral is 2√u, so 1/6 becomes 1/3.", "غلط: تكامل u أس minus نصف فيه 2"], ["Right: (1/6)·2√u = (1/3)√u.", "صح: واحد على 6 في 2 تساوي واحد على 3"]], "nt": "du = (6x²+4)dx = 6(x²+2/3)dx.", "nta": "مشتقة الداخل = 6 في البسط"}, {"src": "Report 8 · Q10", "t": "Integration", "q": "\\int x\\tan\\left(7x^{2}+18\\right)dx", "qa": "تكامل tan هو لوغاريتم secant", "o": ["\\dfrac{1}{14}\\ln\\left|\\cos\\left(7x^{2}+18\\right)\\right|+C", "-\\dfrac{1}{14}\\ln\\left|\\cos\\left(7x^{2}+18\\right)\\right|+C", "-\\dfrac{1}{14}\\ln\\left|\\sin\\left(7x^{2}+18\\right)\\right|+C", "-\\dfrac{1}{7}\\ln\\left|\\cos\\left(7x^{2}+18\\right)\\right|+C"], "a": 1, "w": [["Sign: ∫tan u du = -ln|cos u|.", "غلط: الإشارة، تكامل tan سالب"], ["Right: (1/14)∫tan u du = -(1/14)ln|cos u|.", "صح: واحد على 14 في minus لوغاريتم cosine"], ["The integral of tan gives cos, not sin.", "غلط: تكامل tan فيه cosine مش sine"], ["du is 14x dx, so divide by 14, not 7.", "غلط: نقسم على 14 مش 7"]], "nt": "∫tan u du = ln|sec u| = -ln|cos u|.", "nta": "الاتنين شكلين لنفس الإجابة"}, {"src": "Report 8 · Q11", "t": "Integration", "q": "\\int\\left(\\dfrac{5}{x}-\\dfrac{8}{x^{3}}+\\dfrac{x}{2-x^{2}}\\right)dx", "qa": "تلات حدود، كل حد بطريقته", "o": ["5\\ln|x|+\\dfrac{4}{x^{2}}+\\dfrac{1}{2}\\ln\\left|2-x^{2}\\right|+C", "5\\ln|x|-\\dfrac{4}{x^{2}}-\\dfrac{1}{2}\\ln\\left|2-x^{2}\\right|+C", "5\\ln|x|+\\dfrac{4}{x^{2}}-\\dfrac{1}{2}\\ln\\left|2-x^{2}\\right|+C", "5\\ln|x|+\\dfrac{4}{x^{2}}-2\\ln\\left|2-x^{2}\\right|+C"], "a": 2, "w": [["Sign on the last term: du = -2x dx, so the minus appears.", "غلط: الإشارة، du فيها minus 2x"], ["Sign on the middle term: -8x^{-3} gives +4/x².", "غلط: الحد التاني إشارته موجبة"], ["Right: 5ln|x| + 4/x² - (1/2)ln|2-x²|.", "صح: التلات حدود صح"], ["du = -2x dx, so the factor is 1/2, not 2.", "غلط: المعامل نصف مش 2"]], "nt": "Split it into three integrals.", "nta": "نفصلها تلات تكاملات"}, {"src": "Report 8 · Q12", "t": "Integration", "q": "\\int x\\csc^{2}\\left(8x^{2}-11\\right)dx", "qa": "تكامل cosec تربيع هو minus cot", "o": ["-\\dfrac{1}{16}\\tan\\left(8x^{2}-11\\right)+C", "-\\dfrac{1}{8}\\cot\\left(8x^{2}-11\\right)+C", "-\\dfrac{1}{16}\\cot\\left(8x^{2}-11\\right)+C", "\\dfrac{1}{16}\\cot\\left(8x^{2}-11\\right)+C"], "a": 2, "w": [["csc² integrates to -cot, not to -tan.", "غلط: cosec تربيع تدّي minus cot"], ["du is 16x dx, so divide by 16, not 8.", "غلط: نقسم على 16 مش 8"], ["Right: (1/16)(-cot u).", "صح: واحد على 16 في minus cot"], ["Sign: the integral of csc² is -cot.", "غلط: الإشارة، التكامل سالب"]], "nt": "u = 8x²-11, du = 16x dx.", "nta": "التعويض على اللي جوا"}, {"src": "Report 8 · Q13", "t": "Integration", "q": "\\int\\dfrac{\\sec^{2}(7x+3)}{\\tan(7x+3)}dx", "qa": "البسط هو مشتقة المقام في ثابت", "o": ["-\\dfrac{1}{7}\\ln\\left|\\tan(7x+3)\\right|+C", "\\dfrac{1}{7}\\ln\\left|\\sec^{2}(7x+3)\\right|+C", "7\\ln\\left|\\tan(7x+3)\\right|+C", "\\dfrac{1}{7}\\ln\\left|\\tan(7x+3)\\right|+C"], "a": 3, "w": [["Sign: u'/u gives +ln|u|, no minus.", "غلط: الإشارة موجبة"], ["The denominator is tan, so the log is of tan, not of sec².", "غلط: المقام tan، فاللوغاريتم بتاعه"], ["du = 7sec²(7x+3)dx, so you divide by 7, not multiply.", "غلط: نقسم على 7 مش نضرب"], ["Right: (1/7)ln|tan(7x+3)|.", "صح: واحد على 7 في لوغاريتم tan"]], "nt": "u = tan(7x+3) and the top is du/7.", "nta": "المقام u، والبسط du على 7"}, {"src": "Report 8 · Q14", "t": "Integration", "q": "\\int\\dfrac{1}{\\sqrt{x+3}}dx", "qa": "u = x + 3، و du = dx", "o": ["2\\sqrt{x+3}+C", "\\dfrac{2}{3}\\left(x+3\\right)^{3/2}+C", "-2\\left(x+3\\right)^{-1/2}+C", "\\dfrac{1}{2}\\sqrt{x+3}+C"], "a": 0, "w": [["Right: ∫u^{-1/2}du = 2√u.", "صح: تكامل u أس minus نصف هو 2 جذر u"], ["The power must go up by one to 1/2, not to 3/2.", "غلط: الأس يبقى نصف"], ["That is differentiating, not integrating.", "غلط: ده اشتقاق"], ["You divided by 2 instead of multiplying: u^{-1/2} integrates to 2√u.", "غلط: نضرب في 2 مش نقسم"]], "nt": "A square root on the bottom gives 2√.", "nta": "الجذر في المقام يدّي 2 جذر"}, {"src": "Report 8 · Q15", "t": "Integration", "q": "\\int\\sin^{4}(3x)\\cos(3x)\\,dx", "qa": "u = sine 3x، و du = 3 cosine 3x dx", "o": ["\\dfrac{1}{5}\\sin^{5}(3x)+C", "\\dfrac{1}{15}\\cos^{5}(3x)+C", "\\dfrac{1}{15}\\sin^{5}(3x)+C", "\\dfrac{1}{15}\\sin^{4}(3x)+C"], "a": 2, "w": [["You forgot to divide by 3 from du.", "غلط: ناسي القسمة على 3"], ["The u here is sin(3x), so the answer carries sin, not cos.", "غلط: u هي sine مش cosine"], ["Right: (1/3)·(sin⁵(3x)/5).", "صح: واحد على 3 في u أس 5 على 5"], ["The power must go up: u⁴ gives u⁵.", "غلط: الأس لازم يزيد"]], "nt": "du = 3cos(3x)dx.", "nta": "du فيها 3"}, {"src": "Report 8 · Q16", "t": "Integration", "q": "\\int\\cos^{2}(4x)\\,dx", "qa": "نصف الزاوية: cosine تربيع = (1 + cosine 2θ) / 2", "o": ["\\dfrac{1}{3}\\cos^{3}(4x)+C", "\\dfrac{x}{2}+\\dfrac{1}{8}\\sin(8x)+C", "x+\\dfrac{1}{8}\\sin(8x)+C", "\\dfrac{x}{2}+\\dfrac{1}{16}\\sin(8x)+C"], "a": 3, "w": [["There is no power rule here; use the half-angle identity.", "غلط: القاعدة هنا نصف الزاوية"], ["You divided by 4 instead of 8: the angle is 8x.", "غلط: نقسم على 8 مش 4"], ["The 1/2 from the identity is missing.", "غلط: ناقص النصف"], ["Right: x/2 + (1/16)sin(8x).", "صح: النصف، والقسمة على 8"]], "nt": "cos²θ = (1+cos2θ)/2, and here θ = 4x.", "nta": "الزاوية أربعة x، فالضعف ثمانية x"}, {"src": "Report 8 · Q17", "t": "Integration", "q": "\\int\\sin^{2}(2x)\\,dx", "qa": "نصف الزاوية: sine تربيع = (1 - cosine 2θ) / 2", "o": ["\\dfrac{x}{2}-\\dfrac{1}{8}\\sin(4x)+C", "-\\dfrac{1}{3}\\cos^{3}(2x)+C", "\\dfrac{x}{2}-\\dfrac{1}{4}\\sin(4x)+C", "\\dfrac{x}{2}+\\dfrac{1}{8}\\sin(4x)+C"], "a": 0, "w": [["Right: x/2 - (1/8)sin(4x).", "صح: النصف، والقسمة على 4"], ["There is no power rule here; use the half-angle identity.", "غلط: القاعدة هنا نصف الزاوية"], ["You divided by 2 instead of 4: the angle is 4x.", "غلط: نقسم على 4"], ["Sign: the identity has a minus before cos 2θ.", "غلط: الإشارة سالبة"]], "nt": "sin²θ = (1-cos2θ)/2, and here θ = 2x.", "nta": "الزاوية 2x، فالضعف 4x"}, {"src": "Report 8 · Q18", "t": "Integration", "q": "\\int\\dfrac{x+2}{\\sqrt{x^{2}+4x-7}}dx", "qa": "مشتقة الداخل = 2 في البسط", "o": ["\\dfrac{1}{2}\\sqrt{x^{2}+4x-7}+C", "\\sqrt{x^{2}+4x-7}+C", "\\ln\\left|x^{2}+4x-7\\right|+C", "2\\sqrt{x^{2}+4x-7}+C"], "a": 1, "w": [["You divided by 2 instead of multiplying: (1/2)·2√u = √u.", "غلط: الاتنين بيختصروا"], ["Right: (1/2)·2√u = √u.", "صح: √u"], ["A square root on the bottom gives a root, not a log.", "غلط: الجذر يدّي جذر مش لوغاريتم"], ["You forgot to divide by 2 from du.", "غلط: ناسي القسمة على 2"]], "nt": "du = (2x+4)dx = 2(x+2)dx.", "nta": "du = 2 في البسط"}, {"src": "Report 8 · Q19", "t": "Integration", "q": "\\int\\dfrac{\\sec^{2}(2x+8)}{\\sqrt{76+\\tan(2x+8)}}dx", "qa": "u = اللي جوا الجذر", "o": ["2\\sqrt{76+\\tan(2x+8)}+C", "\\dfrac{1}{2}\\sqrt{76+\\tan(2x+8)}+C", "\\sqrt{76+\\tan(2x+8)}+C", "\\ln\\left|76+\\tan(2x+8)\\right|+C"], "a": 2, "w": [["du = 2sec²(2x+8)dx, so the 2 cancels the 1/2.", "غلط: الاتنين بيختصروا"], ["You divided by 2 instead of letting it cancel.", "غلط: الاتنين بيختصروا"], ["Right: (1/2)·2√u = √u.", "صح: √u"], ["This is not u'/u, it is u'/(2√u).", "غلط: الشكل مش لوغاريتم"]], "nt": "Same shape as the previous question.", "nta": "نفس صورة السؤال اللي قبله"}, {"src": "Report 8 · Q20", "t": "Integration", "q": "\\int\\dfrac{x^{3}-4x+3}{x^{2}}dx", "qa": "نقسم كل حد على x تربيع الأول", "o": ["\\dfrac{x^{2}}{2}+4\\ln|x|-\\dfrac{3}{x}+C", "\\dfrac{x^{2}}{2}-4\\ln|x|+\\dfrac{3}{x}+C", "\\dfrac{x^{2}}{2}-4\\ln|x|-\\dfrac{3}{x}+C", "\\dfrac{x^{2}}{2}-\\dfrac{4}{x}-3\\ln|x|+C"], "a": 2, "w": [["Sign: ∫-4/x dx = -4ln|x|.", "غلط: الإشارة سالبة"], ["Sign: 3x^{-2} integrates to -3/x.", "غلط: الإشارة، 3x أس minus 2 تدّي minus 3 على x"], ["Right: x/2 term, -4ln|x| and -3/x.", "صح: التلات حدود صح"], ["4/x is the integral of 4x^{-2}; here the 4 is over x, which gives the log.", "غلط: 4 على x تدّي لوغاريتم"]], "nt": "Divide first: x - 4/x + 3x^{-2}.", "nta": "نقسم الأول، وبعدين نكامل"}, {"src": "Report 8 · Q21", "t": "Integration", "q": "\\int\\dfrac{e^{2x}}{e^{2x}+9}dx", "qa": "u = e أس 2x + 9، و du = 2 e أس 2x dx", "o": ["\\dfrac{1}{2}\\ln\\left(e^{2x}+9\\right)+C", "\\dfrac{1}{2}\\left(e^{2x}+9\\right)^{2}+C", "2\\ln\\left(e^{2x}+9\\right)+C", "\\ln\\left(e^{2x}+9\\right)+C"], "a": 0, "w": [["Right: (1/2)ln(e^{2x}+9).", "صح: واحد على 2 لوغاريتم"], ["The top is the derivative of the bottom, so the answer is a log.", "غلط: البسط مشتقة المقام، فالإجابة لوغاريتم"], ["You multiplied by 2 instead of dividing.", "غلط: نقسم على 2 مش نضرب"], ["The 2 from du must be divided out.", "غلط: لازم نقسم على 2"]], "nt": "du = 2e^{2x}dx, so e^{2x}dx = du/2.", "nta": "du = 2 e أس 2x dx"}]}];</script>
+<script>
+(function () {
+  "use strict";
+  var LTR = ["A", "B", "C", "D", "E", "F"];
+  var state = {};
+  var docFilter = "all";
+
+  function KR(m) {
+    try { return katex.renderToString(m, { throwOnError: false, strict: false, displayMode: false }); }
+    catch (e) { return m; }
+  }
+  function el(tag, cls, html) {
+    var d = document.createElement(tag);
+    if (cls) d.className = cls;
+    if (html != null) d.innerHTML = html;
+    return d;
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+  var docs = (window.QUIZ || []);
+  var all = [];
+  docs.forEach(function (d) { d.items.forEach(function (it, i) { it._id = d.id + "-" + (i + 1); it._doc = d.id; all.push(it); }); });
+
+  // chips
+  var chips = document.getElementById("chips");
+  function mkChip(id, label, count) {
+    var b = el("button", "chip" + (id === "all" ? " on" : ""), esc(label) + " <small>" + count + "</small>");
+    b.onclick = function () {
+      docFilter = id;
+      Array.prototype.forEach.call(chips.children, function (c) { c.classList.remove("on"); });
+      b.classList.add("on");
+      paint();
+    };
+    chips.appendChild(b);
+  }
+  mkChip("all", "All questions", all.length);
+  docs.forEach(function (d) { mkChip(d.id, d.name, d.items.length); });
+
+  function paint() {
+    var list = document.getElementById("list");
+    list.innerHTML = "";
+    all.forEach(function (it) {
+      var card = el("div", "card" + (docFilter !== "all" && it._doc !== docFilter ? " hide" : ""));
+      card.dataset.id = it._id;
+      var tag = el("div", "tag");
+      tag.appendChild(el("b", null, esc(it.t || "")));
+      tag.appendChild(el("span", "src", esc(it.src || "")));
+      card.appendChild(tag);
+      var q = el("div", "qtext", '<span class="k">' + KR(it.q) + "</span>" + (it.qa ? '<span class="bi-ar">' + esc(it.qa) + "</span>" : ""));
+      card.appendChild(q);
+      var opts = el("div", "opts");
+      it.o.forEach(function (op, i) {
+        var b = el("button", "opt");
+        b.innerHTML = '<span class="ltr">' + LTR[i] + '</span><span class="v"><span class="k">' + KR(op) + "</span></span>";
+        b.onclick = function () { answer(card, it, i); };
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      card.appendChild(el("div", "fb")).hidden = true;
+      list.appendChild(card);
+      if (state[it._id] != null) restore(card, it, state[it._id]);
+    });
+    score();
+  }
+
+  function restore(card, it, pick) {
+    var btns = card.querySelectorAll(".opt");
+    Array.prototype.forEach.call(btns, function (b, i) {
+      b.disabled = true;
+      if (i === it.a) b.classList.add("ok");
+      else if (i === pick) b.classList.add("no");
+      else b.classList.add("dim");
+    });
+    feedback(card, it, pick);
+  }
+
+  function answer(card, it, pick) {
+    if (state[it._id] != null) return;
+    state[it._id] = pick;
+    restore(card, it, pick);
+    score();
+  }
+
+  function feedback(card, it, pick) {
+    var fb = card.querySelector(".fb");
+    fb.hidden = false;
+    fb.innerHTML = "";
+    var right = pick === it.a;
+    if (!right) {
+      var w = el("div", "wrong");
+      w.innerHTML = '<div class="wq">Your answer: ' + LTR[pick] + "</div>" +
+        "<div>" + esc((it.w[pick] || ["", ""])[0]) + "</div>" +
+        (it.w[pick] && it.w[pick][1] ? '<span class="bi-ar">' + esc(it.w[pick][1]) + "</span>" : "");
+      fb.appendChild(w);
+    }
+    var ans = el("div", "ans");
+    ans.innerHTML = "<b>" + (right ? "Right answer" : "The correct answer: " + LTR[it.a]) + "</b>" +
+      '<div class="k">' + KR(it.o[it.a]) + "</div>" +
+      "<div>" + esc((it.w[it.a] || ["", ""])[0]) + "</div>" +
+      (it.w[it.a] && it.w[it.a][1] ? '<span class="bi-ar">' + esc(it.w[it.a][1]) + "</span>" : "");
+    fb.appendChild(ans);
+    var why = el("div", "why");
+    var others = [];
+    it.o.forEach(function (_, i) { if (i !== it.a && i !== pick) others.push(i); });
+    if (others.length) {
+      var h = "<b>Why the other choices do not work</b><ul>";
+      others.forEach(function (i) {
+        h += "<li><b>" + LTR[i] + ":</b> " + esc((it.w[i] || ["", ""])[0]) +
+          (it.w[i] && it.w[i][1] ? '<span class="bi-ar">' + esc(it.w[i][1]) + "</span>" : "") + "</li>";
+      });
+      h += "</ul>";
+      why.innerHTML = h;
+      fb.appendChild(why);
+    }
+    if (it.nt) {
+      var nt = el("div", "nt");
+      nt.innerHTML = "<b>The method: </b>" + esc(it.nt) + (it.nta ? '<span class="bi-ar">' + esc(it.nta) + "</span>" : "");
+      fb.appendChild(nt);
+    }
+  }
+
+  function score() {
+    var answered = 0, good = 0;
+    all.forEach(function (it) {
+      if (state[it._id] != null) { answered++; if (state[it._id] === it.a) good++; }
+    });
+    var shown = all.filter(function (it) { return docFilter === "all" || it._doc === docFilter; }).length;
+    document.getElementById("sc").textContent = answered
+      ? good + " right of " + answered + " answered"
+      : "No answers yet";
+    document.getElementById("prg").style.width = (shown ? (answered / shown) * 100 : 0) + "%";
+  }
+
+  document.getElementById("rst").onclick = function () { state = {}; paint(); };
+  paint();
+})();
+</script>
+</body>
+</html>
