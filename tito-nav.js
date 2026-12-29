@@ -7,8 +7,6 @@
   document.body.appendChild(css);
   function link(id,href,text){if($('#'+id))return;var a=document.createElement('a');a.id=id;a.href=href;a.target='_top';a.textContent=text;document.body.appendChild(a)}
   link('tito-home','index.html','🏠 Home');
-  if(/^rural-(?!sociology)/.test(page))link('tito-sec','rural-sociology.html','↩ Rural sociology');
-  if(/^home-economics(-review|-oral)?\.html$/.test(page))link('tito-sec','home-econ.html','↩ Home economics');
   if(/^math-/.test(page))link('tito-sec','math.html','↩ Differentiation & Integration');
 
   /* the old inner "home" button led to a one-card screen: send it to the real first page */
